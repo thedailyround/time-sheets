@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Round Bagel Company — Volunteer &amp; Training Timesheet</title>
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --card: #ffffff;
+      --card-muted: #fbf9f6;
+      --border: #e5ddd2;
+      --text: #2d241e;
+      --muted: #786a5e;
+      --primary: #7c4d2b;
+      --primary-hover: #633c20;
+      --accent-bg: #f3ece2;
+      --accent-border: #d9c8b4;
+      --danger: #9e3b33;
+      --danger-bg: #fdf2f1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .panel h2 {
+      margin: 0 0 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(124, 77, 43, 0.15);
+    }
+
+    /* Quick-Select Chip Bars */
+    .quick-select-box {
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quick-select-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      background: #fff;
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background: var(--accent-bg);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .chip .remove-chip {
+      font-weight: 700;
+      opacity: 0.65;
+      padding-left: 2px;
+    }
+
+    .chip .remove-chip:hover {
+      opacity: 1;
+    }
+
+    .inline-add {
+      display: flex;
+      gap: 8px;
+      max-width: 480px;
+    }
+
+    .inline-add input {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    .calc-badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--accent-bg);
+      color: var(--text);
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background: #e8ddd0;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button.btn-danger {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-color: #ecc8c5;
+    }
+
+    button.btn-danger:hover {
+      background: #f9e2e0;
+    }
+
+    button.btn-sm {
+      padding: 5px 11px;
+      font-size: 0.82rem;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .table-header h2 {
+      margin: 0;
+    }
+
+    .filters {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filters label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .filters select {
+      width: auto;
+      padding: 6px 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--card-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>The Daily Round Bagel Company</h1>
+        <p class="subtitle">Volunteer &amp; Training Time Log — Freshly Baked for Your Circle</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" onclick="exportCSV()">Export CSV</button>
+        <button type="button" onclick="loadSampleEntry()">Load Sample Entry</button>
+        <button type="button" class="btn-danger" onclick="clearAllEntries()">Clear All</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Summary Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Logged Hours</div>
+        <div class="stat-value" id="statTotalHours">0.00 hrs</div>
+        <div class="stat-sub" id="statTotalCount">0 entries</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Daughter / Training Hours</div>
+        <div class="stat-value" id="statTrainingHours">0.00 hrs</div>
+        <div class="stat-sub">Unpaid skill &amp; training log</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Owner Volunteer Hours</div>
+        <div class="stat-value" id="statOwnerHours">0.00 hrs</div>
+        <div class="stat-sub">Reinvested into business growth</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Filtered View Total</div>
+        <div class="stat-value" id="statFilteredHours">0.00 hrs</div>
+        <div class="stat-sub">Current filter selection</div>
+      </div>
+    </section>
+
+    <!-- Entry Form -->
+    <section class="panel">
+      <h2>Log Volunteer or Training Time</h2>
+      <form id="timeForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="entryDate">Date</label>
+            <input type="date" id="entryDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="workerName">Worker Name</label>
+            <input type="text" id="workerName" placeholder="Select below or type name..." required />
+            <div class="chip-container" id="workerChips" style="margin-top: 4px;"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="entryCategory">Category</label>
+            <select id="entryCategory" required>
+              <option value="Minor Helper / Training">Minor Helper / Training</option>
+              <option value="Owner Volunteer (Reinvestment)">Owner Volunteer (Reinvestment)</option>
+              <option value="Family / General Volunteer">Family / General Volunteer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="startTime">Start Time</label>
+            <input type="time" id="startTime" value="06:30" required oninput="updateCalculatedHours()" />
+          </div>
+
+          <div class="form-group">
+            <label for="endTime">End Time</label>
+            <input type="time" id="endTime" value="10:50" required oninput="updateCalculatedHours()" />
+          </div>
+        </div>
+
+        <!-- Quick-Select Tasks Section -->
+        <div class="form-group full-width" style="margin-bottom: 16px;">
+          <label for="tasksPerformed">Tasks Performed (Click presets to toggle, or type below)</label>
+          <div class="quick-select-box">
+            <div class="quick-select-header">
+              <span>Saved Quick-Select Tasks:</span>
+              <div class="inline-add">
+                <input type="text" id="newTaskInput" placeholder="Add new reusable task preset..." />
+                <button type="button" class="btn-sm" onclick="addCustomTaskPreset()">+ Save Task</button>
+              </div>
+            </div>
+            <div class="chip-container" id="taskChips"></div>
+          </div>
+          <textarea id="tasksPerformed" rows="2" placeholder="Selected tasks appear here automatically, or type additional duties..." required oninput="syncTaskChipsFromText()"></textarea>
+        </div>
+
+        <div class="form-group full-width" style="margin-bottom: 16px;">
+          <label for="trainingNotes">Training Milestones / Notes</label>
+          <input type="text" id="trainingNotes" placeholder="e.g., Practiced accurate digital scale measurements; learned pan spacing" />
+        </div>
+
+        <div class="calc-badge" id="calcBadge">Calculated Total: 4.33 hours</div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Add Time Entry</button>
+          <button type="button" onclick="resetFormFields()">Reset Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Recorded Entries Table -->
+    <section class="panel">
+      <div class="table-header">
+        <h2>Recorded Entries</h2>
+        <div class="filters">
+          <label>
+            Filter Worker:
+            <select id="filterWorker" onchange="renderTable()">
+              <option value="ALL">All Workers</option>
+            </select>
+          </label>
+          <label>
+            Category:
+            <select id="filterCategory" onchange="renderTable()">
+              <option value="ALL">All Categories</option>
+              <option value="Minor Helper / Training">Minor Helper / Training</option>
+              <option value="Owner Volunteer (Reinvestment)">Owner Volunteer (Reinvestment)</option>
+              <option value="Family / General Volunteer">Family / General Volunteer</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Worker Name</th>
+              <th>Category</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Total Hours</th>
+              <th>Tasks Performed</th>
+              <th>Training Milestones</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="footer-note">
+        Entries and quick-select presets are saved locally in this browser (<code>localStorage</code>). Use <strong>Export CSV</strong> regularly to back up records or open them in Google Sheets or Excel.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEYS = {
+      ENTRIES: 'drbc_timesheet_entries_v1',
+      WORKERS: 'drbc_saved_workers_v1',
+      TASKS: 'drbc_saved_tasks_v1'
+    };
+
+    const DEFAULT_WORKERS = [
+      'Rosalie Stoudt',
+      'Caleb Stoudt'
+    ];
+
+    const DEFAULT_TASKS = [
+      'Staged frozen cookie dough on baking sheets',
+      'Kneaded dough',
+      'Shaped bagels',
+      'Maintained sanitary workspace standards',
+      'Assisted with post-production sanitation',
+      'Portioned and weighed ingredients',
+      'Packaged and labeled baked goods'
+    ];
+
+    let entries = JSON.parse(localStorage.getItem(STORAGE_KEYS.ENTRIES) || '[]');
+    let savedWorkers = JSON.parse(localStorage.getItem(STORAGE_KEYS.WORKERS) || 'null') || [...DEFAULT_WORKERS];
+    let savedTasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.TASKS) || 'null') || [...DEFAULT_TASKS];
+
+    function init() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('entryDate').value = today;
+      updateCalculatedHours();
+      renderWorkerChips();
+      renderTaskChips();
+      updateWorkerFilterDropdown();
+      renderTable();
+    }
+
+    function saveAllState() {
+      localStorage.setItem(STORAGE_KEYS.ENTRIES, JSON.stringify(entries));
+      localStorage.setItem(STORAGE_KEYS.WORKERS, JSON.stringify(savedWorkers));
+      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(savedTasks));
+    }
+
+    /* ---------------- WORKER QUICK-SELECT ---------------- */
+    function renderWorkerChips() {
+      const container = document.getElementById('workerChips');
+      const currentName = document.getElementById('workerName').value.trim();
+      container.innerHTML = '';
+
+      savedWorkers.forEach((name, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip' + (currentName.toLowerCase() === name.toLowerCase() ? ' active' : '');
+        chip.innerHTML = `
+          <span onclick="selectWorker('${escapeHtml(name)}')">${escapeHtml(name)}</span>
+          <span class="remove-chip" title="Remove preset" onclick="removeWorkerPreset(${idx})">&times;</span>
+        `;
+        container.appendChild(chip);
+      });
+    }
+
+    function selectWorker(name) {
+      document.getElementById('workerName').value = name;
+      if (name === 'Rosalie Stoudt') {
+        document.getElementById('entryCategory').value = 'Minor Helper / Training';
+      } else if (name === 'Caleb Stoudt') {
+        document.getElementById('entryCategory').value = 'Owner Volunteer (Reinvestment)';
+      }
+      renderWorkerChips();
+    }
+
+    function removeWorkerPreset(index) {
+      savedWorkers.splice(index, 1);
+      saveAllState();
+      renderWorkerChips();
+    }
+
+    document.getElementById('workerName').addEventListener('input', renderWorkerChips);
+
+    /* ---------------- TASK QUICK-SELECT ---------------- */
+    function getSelectedTaskList() {
+      const raw = document.getElementById('tasksPerformed').value;
+      return raw
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean);
+    }
+
+    function renderTaskChips() {
+      const container = document.getElementById('taskChips');
+      const activeTasks = getSelectedTaskList().map(t => t.toLowerCase());
+      container.innerHTML = '';
+
+      savedTasks.forEach((task, idx) => {
+        const isSelected = activeTasks.includes(task.toLowerCase());
+        const chip = document.createElement('span');
+        chip.className = 'chip' + (isSelected ? ' active' : '');
+        chip.innerHTML = `
+          <span onclick="toggleTask('${escapeHtml(task)}')">${isSelected ? '✓ ' : '+ '}${escapeHtml(task)}</span>
+          <span class="remove-chip" title="Delete preset" onclick="removeTaskPreset(${idx})">&times;</span>
+        `;
+        container.appendChild(chip);
+      });
+    }
+
+    function toggleTask(taskText) {
+      let current = getSelectedTaskList();
+      const existingIndex = current.findIndex(t => t.toLowerCase() === taskText.toLowerCase());
+
+      if (existingIndex > -1) {
+        current.splice(existingIndex, 1);
+      } else {
+        current.push(taskText);
+      }
+
+      document.getElementById('tasksPerformed').value = current.join(', ');
+      renderTaskChips();
+    }
+
+    function syncTaskChipsFromText() {
+      renderTaskChips();
+    }
+
+    function addCustomTaskPreset() {
+      const input = document.getElementById('newTaskInput');
+      const val = input.value.trim().replace(/,+/g, ';');
+      if (!val) return;
+
+      if (!savedTasks.some(t => t.toLowerCase() === val.toLowerCase())) {
+        savedTasks.push(val);
+        saveAllState();
+      }
+
+      // Also select it for the current shift automatically
+      const current = getSelectedTaskList();
+      if (!current.some(t => t.toLowerCase() === val.toLowerCase())) {
+        current.push(val);
+        document.getElementById('tasksPerformed').value = current.join(', ');
+      }
+
+      input.value = '';
+      renderTaskChips();
+    }
+
+    function removeTaskPreset(index) {
+      savedTasks.splice(index, 1);
+      saveAllState();
+      renderTaskChips();
+    }
+
+    /* ---------------- TIME CALCULATION & FORM ---------------- */
+    function calculateHours(startStr, endStr) {
+      if (!startStr || !endStr) return 0;
+      const [sh, sm] = startStr.split(':').map(Number);
+      const [eh, em] = endStr.split(':').map(Number);
+      let diffMins = (eh * 60 + em) - (sh * 60 + sm);
+      if (diffMins < 0) diffMins += 24 * 60; // handles overnight shifts
+      return Math.round((diffMins / 60) * 100) / 100;
+    }
+
+    function updateCalculatedHours() {
+      const start = document.getElementById('startTime').value;
+      const end = document.getElementById('endTime').value;
+      const hrs = calculateHours(start, end);
+      document.getElementById('calcBadge').textContent = `Calculated Total: ${hrs.toFixed(2)} hours`;
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+
+      const date = document.getElementById('entryDate').value;
+      const worker = document.getElementById('workerName').value.trim();
+      const category = document.getElementById('entryCategory').value;
+      const start = document.getElementById('startTime').value;
+      const end = document.getElementById('endTime').value;
+      const tasks = document.getElementById('tasksPerformed').value.trim();
+      const notes = document.getElementById('trainingNotes').value.trim();
+      const hours = calculateHours(start, end);
+
+      if (!worker || !tasks) return;
+
+      // Auto-save new worker to quick-select list if not already present
+      if (!savedWorkers.some(w => w.toLowerCase() === worker.toLowerCase())) {
+        savedWorkers.push(worker);
+      }
+
+      entries.unshift({
+        id: Date.now(),
+        date,
+        worker,
+        category,
+        start,
+        end,
+        hours,
+        tasks,
+        notes
+      });
+
+      saveAllState();
+      renderWorkerChips();
+      updateWorkerFilterDropdown();
+      renderTable();
+      resetFormFields();
+    }
+
+    function resetFormFields() {
+      document.getElementById('tasksPerformed').value = '';
+      document.getElementById('trainingNotes').value = '';
+      renderTaskChips();
+      updateCalculatedHours();
+    }
+
+    function deleteEntry(id) {
+      entries = entries.filter(item => item.id !== id);
+      saveAllState();
+      updateWorkerFilterDropdown();
+      renderTable();
+    }
+
+    function clearAllEntries() {
+      if (!confirm('Clear all logged timesheet entries? (Your saved worker and task presets will remain.)')) return;
+      entries = [];
+      saveAllState();
+      updateWorkerFilterDropdown();
+      renderTable();
+    }
+
+    function loadSampleEntry() {
+      const today = new Date().toISOString().split('T')[0];
+      entries.unshift({
+        id: Date.now(),
+        date: today,
+        worker: 'Rosalie Stoudt',
+        category: 'Minor Helper / Training',
+        start: '06:30',
+        end: '10:50',
+        hours: 4.33,
+        tasks: 'Staged frozen cookie dough on baking sheets, Kneaded dough, Shaped bagels, Maintained sanitary workspace standards',
+        notes: 'Practiced proper pan spacing and post-production sanitation'
+      });
+      saveAllState();
+      updateWorkerFilterDropdown();
+      renderTable();
+    }
+
+    /* ---------------- TABLE & STATS RENDERING ---------------- */
+    function updateWorkerFilterDropdown() {
+      const select = document.getElementById('filterWorker');
+      const currentVal = select.value;
+      const uniqueWorkers = Array.from(new Set([...savedWorkers, ...entries.map(e => e.worker)]));
+
+      select.innerHTML = '<option value="ALL">All Workers</option>';
+      uniqueWorkers.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w;
+        opt.textContent = w;
+        select.appendChild(opt);
+      });
+
+      if ([...select.options].some(o => o.value === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function formatTime12h(time24) {
+      if (!time24) return '';
+      const [hStr, mStr] = time24.split(':');
+      let h = parseInt(hStr, 10);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${String(h).padStart(2, '0')}:${mStr} ${ampm}`;
+    }
+
+    function renderTable() {
+      const workerFilter = document.getElementById('filterWorker').value;
+      const catFilter = document.getElementById('filterCategory').value;
+      const tbody = document.getElementById('entriesBody');
+
+      let totalAll = 0;
+      let totalTraining = 0;
+      let totalOwner = 0;
+      let totalFiltered = 0;
+
+      entries.forEach(e => {
+        totalAll += e.hours;
+        if (e.category === 'Minor Helper / Training') totalTraining += e.hours;
+        if (e.category === 'Owner Volunteer (Reinvestment)') totalOwner += e.hours;
+      });
+
+      const filtered = entries.filter(e => {
+        const matchWorker = workerFilter === 'ALL' || e.worker === workerFilter;
+        const matchCat = catFilter === 'ALL' || e.category === catFilter;
+        return matchWorker && matchCat;
+      });
+
+      filtered.forEach(e => totalFiltered += e.hours);
+
+      document.getElementById('statTotalHours').textContent = `${totalAll.toFixed(2)} hrs`;
+      document.getElementById('statTotalCount').textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
+      document.getElementById('statTrainingHours').textContent = `${totalTraining.toFixed(2)} hrs`;
+      document.getElementById('statOwnerHours').textContent = `${totalOwner.toFixed(2)} hrs`;
+      document.getElementById('statFilteredHours').textContent = `${totalFiltered.toFixed(2)} hrs`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="color: var(--muted);">No time entries match the current view. Add an entry above to get started.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(e => `
+        <tr>
+          <td>${escapeHtml(e.date)}</td>
+          <td><strong>${escapeHtml(e.worker)}</strong></td>
+          <td>${escapeHtml(e.category)}</td>
+          <td>${formatTime12h(e.start)}</td>
+          <td>${formatTime12h(e.end)}</td>
+          <td><strong>${e.hours.toFixed(2)}</strong></td>
+          <td>${escapeHtml(e.tasks)}</td>
+          <td>${escapeHtml(e.notes || '—')}</td>
+          <td><button type="button" class="btn-sm btn-danger" onclick="deleteEntry(${e.id})">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCSV() {
+      if (entries.length === 0) {
+        alert('No entries to export yet.');
+        return;
+      }
+      const headers = ['Date', 'Worker Name', 'Category', 'Start Time', 'End Time', 'Total Hours', 'Tasks Performed', 'Training Milestones'];
+      const rows = entries.map(e => [
+        e.date,
+        e.worker,
+        e.category,
+        formatTime12h(e.start),
+        formatTime12h(e.end),
+        e.hours.toFixed(2),
+        e.tasks,
+        e.notes || ''
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Daily_Round_Timesheet_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
